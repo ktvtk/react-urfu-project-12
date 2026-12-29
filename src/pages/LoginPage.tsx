@@ -1,7 +1,16 @@
+
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from '@mantine/form'
-import { TextInput, PasswordInput, Button } from '@mantine/core'
+import { TextInput, PasswordInput, Button, Alert } from '@mantine/core'
+import { useAuthStore } from '../store/auth'
 
 const LoginPage = () => {
+    const navigate = useNavigate()
+    const setToken = useAuthStore((state) => state.setToken)
+
+    const [error, setError] = useState('')
+
     const form = useForm({
         initialValues: {
             username: '',
@@ -9,8 +18,31 @@ const LoginPage = () => {
         },
     })
 
-    const handleSubmit = (values: typeof form.values) => {
-        console.log(values)
+    const handleSubmit = async (values: typeof form.values) => {
+        setError('')
+
+        try {
+            const response = await fetch('/api/v1/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(values),
+            })
+
+            if (!response.ok) {
+                setError('Неверное имя пользователя или пароль')
+                return
+            }
+
+            const data: { token: string; username: string } = await response.json()
+
+            setToken(data.token)
+            navigate('/')
+        }
+        catch {
+            setError('Не удалось подключиться к серверу. Попробуйте ещё раз.')
+        }
     }
 
     return (
@@ -27,7 +59,13 @@ const LoginPage = () => {
                 {...form.getInputProps('password')}
             />
 
-            <Button type="submit">
+            {error && (
+                <Alert color="red" mt="md">
+                    {error}
+                </Alert>
+            )}
+
+            <Button type="submit" mt="md">
                 Войти
             </Button>
         </form>
