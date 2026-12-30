@@ -1,13 +1,13 @@
 import { Navigate } from 'react-router-dom'
 import { useAuthStore } from '../store/auth'
-import ChannelList from '../components/ChannelList'
-import Chat from '../components/Chat'
+import ChannelList from '../components/channelList'
+import Chat from '../components/chat'
 import { Group, Paper } from '@mantine/core'
-import MessageForm from '../components/MessageForm'
+import MessageForm from '../components/messageForm'
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { socket } from '../socket'
-import ConnectionStatus from '../components/ConnectionStatus'
+import ConnectionStatus from '../components/connectionStatus'
 
 const HomePage = () => {
     const token = useAuthStore((state) => state.token)
