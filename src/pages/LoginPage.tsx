@@ -7,7 +7,7 @@ import { useAuthStore } from '../store/auth'
 
 const LoginPage = () => {
     const navigate = useNavigate()
-    const setToken = useAuthStore((state) => state.setToken)
+    const setAuth = useAuthStore((state) => state.setAuth)
 
     const [error, setError] = useState('')
 
@@ -37,7 +37,7 @@ const LoginPage = () => {
 
             const data: { token: string; username: string } = await response.json()
 
-            setToken(data.token)
+            setAuth(data.token, data.username)
             navigate('/')
         }
         catch {

@@ -3,14 +3,17 @@ import { persist } from 'zustand/middleware'
 
 type AuthState = {
     token: string | null
-    setToken: (token: string) => void
+    username: string | null
+    setAuth: (token: string, username: string) => void
 }
 
 export const useAuthStore = create<AuthState>()(
     persist<AuthState>(
         (set) => ({
             token: null,
-            setToken: (token) => set({ token }),
+            username: null,
+
+            setAuth: (token, username) => set({ token, username }),
         }),
         {
             name: 'auth',

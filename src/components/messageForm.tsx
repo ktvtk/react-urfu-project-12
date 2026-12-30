@@ -9,6 +9,7 @@ const MessageForm = () => {
     const [message, setMessage] = useState('')
 
     const token = useAuthStore((state) => state.token)
+    const username = useAuthStore((state) => state.username)
     const currentChannelId = useChatStore((state) => state.currentChannelId)
 
     const queryClient = useQueryClient()
@@ -24,7 +25,7 @@ const MessageForm = () => {
                 body: JSON.stringify({
                     body,
                     channelId: currentChannelId,
-                    username: 'admin',
+                    username,
                 }),
             })
 

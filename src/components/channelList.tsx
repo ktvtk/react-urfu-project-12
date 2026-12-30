@@ -1,12 +1,27 @@
 import { useChannels } from '../hooks/useChannels'
 import { useChatStore } from '../store/chat'
 import { Button, Stack, Text } from '@mantine/core'
+import { useEffect } from 'react'
 
 const ChannelList = () => {
     const { data: channels, isPending, error } = useChannels()
 
     const currentChannelId = useChatStore((state) => state.currentChannelId)
     const setCurrentChannelId = useChatStore((state) => state.setCurrentChannelId)
+
+    useEffect(() => {
+        if (!channels || currentChannelId) {
+            return
+        }
+
+        const generalChannel = channels.find(
+            (channel) => channel.name === 'general' || channel.name === 'General',
+        )
+
+        if (generalChannel) {
+            setCurrentChannelId(generalChannel.id)
+        }
+    }, [channels, currentChannelId, setCurrentChannelId])
 
     if (isPending) {
         return <Text>Загрузка каналов...</Text>
